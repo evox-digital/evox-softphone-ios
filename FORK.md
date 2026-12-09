@@ -15,7 +15,16 @@
 
 | Arquivo | O que mudou | Motivo | Data | Contribuível ao upstream? |
 |---|---|---|---|---|
-| `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não (específico do fork) |
+| `LinphoneApp.xcodeproj/project.pbxproj` | Bundle IDs de app, extensões e testes → `br.net.evox.softphone*`; `CFBundleDisplayName` do app → "EVOX Fone" | Identidade EVOX | 2026-12-09 | Não |
+| `Linphone/Info.plist` | `CFBundleURLName` → `br.net.evox.softphone` | Consistência de identidade | 2026-12-09 | Não |
+| `Linphone/Linphone.entitlements`, `linphoneExtension/linphoneExtension.entitlements`, `msgNotificationService/msgNotificationService.entitlements` | App Groups → `group.br.net.evox.softphone*`; keychain group → `$(AppIdentifierPrefix)br.net.evox.softphone` | Identidade EVOX | 2026-12-09 | Não |
+| `Shared.xcconfig` | `APP_GROUP_NAME` → `group.br.net.evox.softphone.msgNotification` | Identidade EVOX | 2026-12-09 | Não |
+| `linphoneExtension/ShareViewController.swift` | App Group do compartilhamento → `group.br.net.evox.softphone.linphoneExtension` | Identidade EVOX | 2026-12-09 | Não |
+| `scripts/run-mdm-tests.sh` | Bundle ID e App Groups do teste MDM → `br.net.evox.softphone*` | Consistência de identidade | 2026-12-09 | Não |
+| `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone temporário "EVOX" | Identidade visual ainda não definida | 2026-12-09 | Não |
+| `GoogleService-Info.plist`, `msgNotificationService/GoogleService-Info.plist` | Removidos do versionamento (configuração Firebase da Belledonne) | Firebase da EVOX não é commitado | 2026-12-09 | Não |
+| `.gitignore` | Ignora `GoogleService-Info.plist` | Segurança | 2026-12-09 | Não |
+| `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
@@ -25,9 +34,11 @@
 
 ## Configurações de segurança alteradas em relação ao padrão
 
-- `GoogleService-Info.plist` (configuração Firebase da Belledonne) será removido do versionamento e incluído no
-  `.gitignore`; cada build usa a configuração Firebase da EVOX, que não é commitada.
+- `GoogleService-Info.plist` removido do versionamento; cada build usa a configuração Firebase da EVOX, que não é
+  commitada.
 - Sem Team ID nem assinatura configurados (conta Apple Developer da EVOX ainda não existe).
+- O CI cria um `GoogleService-Info.plist` mínimo apenas para compilar enquanto não há secret com a configuração
+  real da EVOX.
 
 ## Pendências
 
@@ -35,4 +46,6 @@
       nos assets; ver `docs/PROGRESS.md` do repositório privado.
 - [ ] Configuração Firebase da EVOX (`GoogleService-Info.plist` do projeto `br.net.evox.softphone`), criada no
       console do Firebase e fornecida localmente/por secret do CI.
+- [ ] Registrar os App Groups `group.br.net.evox.softphone*` e os Bundle IDs no Apple Developer quando a conta
+      existir.
 - [ ] Assinatura e TestFlight quando a conta Apple Developer da EVOX existir.

@@ -1,3 +1,5 @@
+# FORK: EVOX Firebase configuration is local/CI-secret only.
+GoogleService-Info.plist
 Linphone.xcworkspace
 Pods
 Podfile.lock
