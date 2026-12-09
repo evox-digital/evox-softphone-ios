@@ -1,0 +1,63 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build for simulator (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Provide Firebase configuration
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          if [ -n "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > GoogleService-Info.plist
+            echo "GoogleService-Info.plist restored from the GOOGLE_SERVICE_INFO_PLIST secret."
+          else
+            # Build-only placeholder: the app and extension reference this file as a resource.
+            # Firebase is not initialized in Debug builds unless USE_CRASHLYTICS is enabled.
+            cat > GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict/>
+          </plist>
+          PLIST
+            echo "::warning::GOOGLE_SERVICE_INFO_PLIST secret not set; using a build-only empty plist."
+          fi
+          cp GoogleService-Info.plist msgNotificationService/GoogleService-Info.plist
+
+      - name: Resolve Swift Package Manager dependencies
+        run: xcodebuild -resolvePackageDependencies -project LinphoneApp.xcodeproj -scheme Linphone
+
+      - name: Build for iOS Simulator without signing
+        run: |
+          xcodebuild build \
+            -project LinphoneApp.xcodeproj \
+            -scheme Linphone \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
