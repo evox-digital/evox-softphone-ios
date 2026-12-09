@@ -16,6 +16,7 @@
 | Arquivo | O que mudou | Motivo | Data | Contribuível ao upstream? |
 |---|---|---|---|---|
 | `LinphoneApp.xcodeproj/project.pbxproj` | Bundle IDs de app, extensões e testes → `br.net.evox.softphone*`; `CFBundleDisplayName` do app → "EVOX Fone" | Identidade EVOX | 2026-12-09 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` (fase Crashlytics) | Só executa o Crashlytics se o `GoogleService-Info.plist` tiver `GOOGLE_APP_ID` | Permitir build sem Firebase | 2026-12-09 | Sim (tornar opcional no upstream) |
 | `Linphone/Info.plist` | `CFBundleURLName` → `br.net.evox.softphone` | Consistência de identidade | 2026-12-09 | Não |
 | `Linphone/Linphone.entitlements`, `linphoneExtension/linphoneExtension.entitlements`, `msgNotificationService/msgNotificationService.entitlements` | App Groups → `group.br.net.evox.softphone*`; keychain group → `$(AppIdentifierPrefix)br.net.evox.softphone` | Identidade EVOX | 2026-12-09 | Não |
 | `Shared.xcconfig` | `APP_GROUP_NAME` → `group.br.net.evox.softphone.msgNotification` | Identidade EVOX | 2026-12-09 | Não |

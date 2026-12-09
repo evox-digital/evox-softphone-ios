@@ -1589,7 +1589,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+			shellScript = "# FORK: Crashlytics is optional until the EVOX GoogleService-Info.plist exists.\nif [ -f \"${SRCROOT}/GoogleService-Info.plist\" ] && /usr/libexec/PlistBuddy -c \"Print :GOOGLE_APP_ID\" \"${SRCROOT}/GoogleService-Info.plist\" >/dev/null 2>&1; then\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nelse\necho \"Crashlytics run skipped: GoogleService-Info.plist with GOOGLE_APP_ID not found.\"\nfi\n";
 		};
 		D7D1F5432EDDB9C20034EEB0 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
