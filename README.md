@@ -1,4 +1,11 @@
 
+# EVOX Fone
+
+> **EVOX Fone** — fork do [Linphone](https://gitlab.linphone.org/BC/public/linphone-iphone), distribuído sob
+> GPLv3. As alterações deste fork estão registradas em [FORK.md](FORK.md).
+
+---
+
 Linphone is an open source softphone for voice and video over IP calling and instant messaging. It is fully SIP-based, for all calling, presence and IM features.
 General description is available from [linphone web site](https://www.linphone.org/technical-corner/linphone)
 
