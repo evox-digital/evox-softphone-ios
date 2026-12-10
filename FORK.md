@@ -11,12 +11,21 @@
 - **Remote upstream:** `git remote add upstream https://gitlab.linphone.org/BC/public/linphone-iphone.git`
 - **Última sincronização:** 2026-12-09 (tag `6.2.5`)
 
+## Versão EVOX → versão Linphone de origem
+
+| Versão EVOX | Linphone de origem |
+|---|---|
+| 0.1.0 | 6.2.5 |
+
 ## Alterações no núcleo (arquivos do projeto-base)
 
 | Arquivo | O que mudou | Motivo | Data | Contribuível ao upstream? |
 |---|---|---|---|---|
 | `LinphoneApp.xcodeproj/project.pbxproj` | Bundle IDs de app, extensões e testes → `br.net.evox.softphone*`; `CFBundleDisplayName` do app → "EVOX Fone" | Identidade EVOX | 2026-12-09 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.1.0`; `CURRENT_PROJECT_VERSION` `1` (o CI sobrescreve com o número da execução) | Versionamento EVOX | 2026-12-09 | Não |
 | `LinphoneApp.xcodeproj/project.pbxproj` (fase Crashlytics) | Só executa o Crashlytics se o `GoogleService-Info.plist` tiver `GOOGLE_APP_ID` | Permitir build sem Firebase | 2026-12-09 | Sim (tornar opcional no upstream) |
+| `Linphone/Core/CoreContext.swift` | `FirebaseApp.configure()` só roda se o plist tiver `GOOGLE_APP_ID` | Firebase opcional sem a configuração da EVOX | 2026-12-09 | Sim |
+| `msgNotificationService/NotificationService.swift` | `FirebaseApp.configure()` só roda se o plist tiver `GOOGLE_APP_ID` | Firebase opcional na extensão de notificações | 2026-12-09 | Sim |
 | `Linphone/Info.plist` | `CFBundleURLName` → `br.net.evox.softphone` | Consistência de identidade | 2026-12-09 | Não |
 | `Linphone/Linphone.entitlements`, `linphoneExtension/linphoneExtension.entitlements`, `msgNotificationService/msgNotificationService.entitlements` | App Groups → `group.br.net.evox.softphone*`; keychain group → `$(AppIdentifierPrefix)br.net.evox.softphone` | Identidade EVOX | 2026-12-09 | Não |
 | `Shared.xcconfig` | `APP_GROUP_NAME` → `group.br.net.evox.softphone.msgNotification` | Identidade EVOX | 2026-12-09 | Não |

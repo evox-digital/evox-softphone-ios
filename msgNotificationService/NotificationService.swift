@@ -86,7 +86,12 @@ class NotificationService: UNNotificationServiceExtension {
     override init() {
         super.init()
 #if USE_CRASHLYTICS
-        FirebaseApp.configure()
+        // FORK: Firebase is optional until the EVOX GoogleService-Info.plist is provided.
+        if let plistPath = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+           let plist = NSDictionary(contentsOfFile: plistPath),
+           plist["GOOGLE_APP_ID"] != nil {
+            FirebaseApp.configure()
+        }
 #endif
     }
     
