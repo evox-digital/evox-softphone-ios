@@ -47,6 +47,7 @@
 | `Linphone/Utils/ThemeManager.swift` | Cor de destaque EVOX `#BF1276` e tom claro | Identidade EVOX | 2026-12-10 | Não |
 | `Linphone/UI/Main/Fragments/SideMenu.swift` | Oculta Ajuda enquanto as URLs EVOX não existirem | Fase 1 | 2026-12-10 | Não |
 | `Linphone/UI/Main/Settings/Fragments/AccountProfileFragment.swift` | Remove link de exclusão de conta `sip.linphone.org` | Fase 1 | 2026-12-10 | Não |
+| `Linphone/UI/Main/Settings/Fragments/SettingsAdvancedFragment.swift` | Oculta provisionamento remoto | Fora de escopo v1 | 2026-12-10 | Não |
 | `Linphone/Localizable/en.lproj/Localizable.strings`, `pt-BR.lproj/Localizable.strings` | URLs Belledonne vazias e textos EVOX | RF-13 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
