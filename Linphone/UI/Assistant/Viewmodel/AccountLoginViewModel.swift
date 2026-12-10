@@ -26,9 +26,11 @@ class AccountLoginViewModel: ObservableObject {
 	
 	@Published var username: String = ""
 	@Published var passwd: String = ""
-	@Published var domain: String = "sip.linphone.org"
+	// FORK: the EVOX assistant sets the fixed service domain and transport.
+	@Published var domain: String = ""
 	@Published var displayName: String = ""
-	@Published var transportType: String = "TLS"
+	@Published var accountLabel: String = ""
+	@Published var transportType: String = "UDP"
 	@Published var authId: String = ""
 	@Published var sipProxyUrl: String = ""
 	@Published var outboundProxy: String = ""
@@ -57,14 +59,9 @@ class AccountLoginViewModel: ObservableObject {
 					domain = String(usernameWithDomain.last ?? "")
 				}
 
-				if domain != "sip.linphone.org" {
-					if let assistantLinphone = Bundle.main.path(forResource: "assistant_third_party_default_values", ofType: nil) {
-						core.loadConfigFromXml(xmlUri: assistantLinphone)
-					}
-				} else {
-					if let assistantLinphone = Bundle.main.path(forResource: "assistant_linphone_default_values", ofType: nil) {
-						core.loadConfigFromXml(xmlUri: assistantLinphone)
-					}
+				// FORK: EVOX always uses the EVOX-safe assistant defaults.
+				if let evoxDefaults = Bundle.main.path(forResource: "assistant_third_party_default_values", ofType: nil) {
+					core.loadConfigFromXml(xmlUri: evoxDefaults)
 				}
 				
 				// Get the transport protocol to use.
@@ -90,6 +87,11 @@ class AccountLoginViewModel: ObservableObject {
 				let domainAddress = try Factory.Instance.createAddress(addr: String("sip:user@" + domain))
 				let host = domainAddress.domain ?? domain
 				let identity = try Factory.Instance.createAddress(addr: String("sip:" + username + "@" + host))
+				let serviceLabel = self.accountLabel.trimmingCharacters(in: .whitespaces)
+				if !serviceLabel.isEmpty {
+					// FORK: make the service and user visible as the account display name (RF-03).
+					try identity.setDisplayname(newValue: "\(serviceLabel) - \(username)")
+				}
 				try accountParams.setIdentityaddress(newValue: identity)
 
 				// The auth info can be created from the Factory as it's only a data class
@@ -194,12 +196,12 @@ class AccountLoginViewModel: ObservableObject {
 				core.addAuthInfo(info: authInfo)
 				try core.addAccount(account: account)
 				
-				// Also set the newly added account as default
-				core.defaultAccount = account
+				// FORK: keep the existing default account; the first account remains the default.
+				if core.defaultAccount == nil {
+					core.defaultAccount = account
+				}
 				
 				DispatchQueue.main.async {
-					self.domain = "sip.linphone.org"
-					self.transportType = "TLS"
 					self.authId = ""
 					self.outboundProxy = ""
 				}

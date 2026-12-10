@@ -152,13 +152,15 @@ struct SideMenu: View {
 							}
 						}
 						
-						SideMenuEntry(
-							iconName: "question",
-							title: "help_title"
-						).onTapGesture {
-							self.menuClose()
-							withAnimation {
-								isShowHelpFragment = true
+						if EvoxConfig.hasHelp {
+							SideMenuEntry(
+								iconName: "question",
+								title: "help_title"
+							).onTapGesture {
+								self.menuClose()
+								withAnimation {
+									isShowHelpFragment = true
+								}
 							}
 						}
 					}

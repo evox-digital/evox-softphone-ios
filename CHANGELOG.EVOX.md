@@ -2,6 +2,21 @@
 
 > Este arquivo registra as mudanças do fork EVOX Fone. O `CHANGELOG.md` do upstream permanece intacto.
 
+## [0.2.0] — 2026-12-10
+
+### Adicionado
+
+- Identidade visual EVOX: ícone, cores primária/secundária/intermediária e logotipo horizontal.
+- Assistente EVOX com escolha entre "Linha EVOX" (`sip.evox.net.br`) e "PABX Empresarial"
+  (`suite.evox.net.br`), apenas usuário e senha, transporte UDP 5060.
+- Conta exibida como "serviço - usuário".
+
+### Alterado
+
+- Vídeo, chat, reuniões, conferência, LIME e RLS desligados.
+- Domínios, STUN, logs, verificação de versão e links da Belledonne removidos ou desligados.
+- Textos visíveis revisados para EVOX Fone.
+
 ## [0.1.0] — 2026-12-09
 
 ### Adicionado
