@@ -27,6 +27,7 @@ struct EvoxService: Identifiable {
 }
 
 enum EvoxConfig {
+	// Transport confirmed by EVOX on 2026-12-09: UDP 5060 for both services.
 	static let line = EvoxService(id: "line", name: "Linha EVOX", description: "Telefone fixo da EVOX",
 								  domain: "sip.evox.net.br", port: "5060", transport: "UDP")
 	static let pabx = EvoxService(id: "pabx", name: "PABX Empresarial", description: "Ramal da sua empresa",
@@ -42,6 +43,10 @@ enum EvoxConfig {
 	static let primary = Color(hex: "#BF1276")
 	static let secondary = Color(hex: "#F82862")
 	static let intermediate = Color(hex: "#D81868")
+
+	// Disabled primary button: 6.15:1 contrast (#5E5160 on #F3E6EE).
+	static let disabledText = Color(hex: "#5E5160")
+	static let disabledBackground = Color(hex: "#F3E6EE")
 
 	static var hasHelp: Bool {
 		!helpUrl.isEmpty || !termsUrl.isEmpty || !privacyUrl.isEmpty || !contactUrl.isEmpty
@@ -87,6 +92,8 @@ struct EvoxAssistantView: View {
 							accountLoginViewModel.domain = service.server
 							accountLoginViewModel.transportType = service.transport
 							accountLoginViewModel.accountLabel = service.name
+							// FORK: the EVOX login never changes the selected service domain.
+							accountLoginViewModel.fixedDomain = true
 							selectedService = service
 						}, onBack: isShowBack ? onBackPressed : nil)
 					}
@@ -129,7 +136,7 @@ struct EvoxServiceSelectionView: View {
 					.frame(height: 56)
 					.padding(.top, 40)
 
-				Text("Escolha o serviÃ§o")
+				Text("Escolha o serviço")
 					.default_text_style_800(styleSize: 24)
 					.padding(.top, 16)
 
@@ -178,8 +185,14 @@ struct EvoxLoginView: View {
 	@FocusState private var isNameFocused: Bool
 	@FocusState private var isPasswordFocused: Bool
 
+	// FORK: EVOX takes a username only; SIP URI separators would change the target server.
+	private var isValidUsername: Bool {
+		let forbidden = CharacterSet(charactersIn: "@:/").union(.whitespacesAndNewlines)
+		return !viewModel.username.isEmpty && viewModel.username.rangeOfCharacter(from: forbidden) == nil
+	}
+
 	private var canLogin: Bool {
-		!viewModel.username.isEmpty && !viewModel.passwd.isEmpty && !coreContext.loggingInProgress
+		isValidUsername && !viewModel.passwd.isEmpty && !coreContext.loggingInProgress
 	}
 
 	var body: some View {
@@ -216,11 +229,11 @@ struct EvoxLoginView: View {
 					.foregroundStyle(Color.grayMain2c500)
 					.padding(.bottom, 8)
 
-				Text("UsuÃ¡rio*")
+				Text("Usuário*")
 					.default_text_style_700(styleSize: 15)
 					.padding(.bottom, -5)
 
-				TextField("UsuÃ¡rio", text: $viewModel.username)
+				TextField("Usuário", text: $viewModel.username)
 					.default_text_style(styleSize: 15)
 					.disableAutocorrection(true)
 					.autocapitalization(.none)
@@ -280,12 +293,13 @@ struct EvoxLoginView: View {
 				}, label: {
 					Text("Entrar")
 						.default_text_style_white_600(styleSize: 20)
+						.foregroundStyle(canLogin ? Color.white : EvoxConfig.disabledText)
 						.frame(height: 35)
 						.frame(maxWidth: .infinity)
 				})
 				.padding(.horizontal, 20)
 				.padding(.vertical, 10)
-				.background(canLogin ? Color.orangeMain500 : Color.orangeMain100)
+				.background(canLogin ? Color.orangeMain500 : EvoxConfig.disabledBackground)
 				.cornerRadius(60)
 				.disabled(!canLogin)
 				.padding(.top, 10)

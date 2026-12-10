@@ -364,7 +364,7 @@
 "uri_handler_config_success_toast" = "Configuração aplicada com sucesso";
 "username" = "Nome de usuário";
 "welcome_page_3_title" = "Código aberto";
-"[linphone.org/contact](https://linphone.org/contact)" = "[linphone.org/contact](https://linphone.org/contact)";
+"[linphone.org/contact](https://linphone.org/contact)" = "";
 "*" = "*";
 "**%@**" = "**%@**";
 "#" = "#";
@@ -419,7 +419,7 @@
 "contacts_list_filter_popup_see_linphone_only" = "Ver contatos %@";
 "conversation_composing_label_multiple" = "%@ estão digitando…";
 "conversation_composing_label_single" = "%@ está digitando…";
-"conversation_end_to_end_encrypted_bottom_sheet_link" = "https://linphone.org/en/features/#security";
+"conversation_end_to_end_encrypted_bottom_sheet_link" = "";
 "contact_details_numbers_and_addresses_title" = "Números de telefone e endereços SIP";
 "conversation_ephemeral_messages_duration_multiple_days" = "%d dias";
 "conversation_event_admin_set" = "%@ é admin";
@@ -515,7 +515,7 @@
 "website_privacy_policy_url" = "";
 "website_terms_and_conditions_url" = "";
 "website_translate_weblate_url" = "";
-"[https://sip.linphone.org](https://sip.linphone.org)" = "[https://sip.linphone.org](https://sip.linphone.org)";
+"[https://sip.linphone.org](https://sip.linphone.org)" = "";
 ": %@" = ": %@";
 "welcome_carousel_skip" = "Pular";
 "welcome_page_1_message" = "Um aplicativo de comunicação **seguro**, de **código aberto** e **francês**.";

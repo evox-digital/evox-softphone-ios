@@ -43,6 +43,8 @@ store_friends=0
 
 [app]
 record_aware=1
+# FORK: EVOX v1 has no remote provisioning from URI handlers.
+auto_apply_provisioning_config_uri_handler=0
 
 [account_creator]
 # FORK: account creation is not available in EVOX Fone v1.

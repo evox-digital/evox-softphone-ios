@@ -2,6 +2,23 @@
 
 > Este arquivo registra as mudanças do fork EVOX Fone. O `CHANGELOG.md` do upstream permanece intacto.
 
+## [0.2.1] — 2026-12-10
+
+### Alterado
+
+- Botão "Entrar" desabilitado com contraste legível: texto `#5E5160` sobre `#F3E6EE` (6,15:1).
+- Links da Belledonne removidos das traduções de todos os idiomas; remoção de conta sem `sip.linphone.org`.
+
+### Corrigido
+
+- Caracteres corrompidos ("serviço", "Usuário") no assistente EVOX.
+
+### Segurança
+
+- Provisionamento remoto: esquema `linphone-config` removido e aplicação automática desligada.
+- Domínio do serviço fixo no login EVOX; usuário com `@`, `:`, `/` ou espaços é recusado.
+- Container do App Group (credencial SIP/HA1 e logs) excluído do backup.
+
 ## [0.2.0] — 2026-12-10
 
 ### Adicionado
