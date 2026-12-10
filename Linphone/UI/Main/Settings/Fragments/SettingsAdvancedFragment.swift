@@ -30,6 +30,9 @@ struct SettingsAdvancedFragment: View {
 	@FocusState var isDeviceIdFocused: Bool
 	@FocusState var isRemoteProvisioningUrlFocused: Bool
 	
+	// FORK: remote provisioning is out of scope for EVOX Fone v1.
+	private let evoxRemoteProvisioningEnabled = false
+	
 	var body: some View {
 		ZStack {
 			VStack(spacing: 1) {
@@ -87,41 +90,43 @@ struct SettingsAdvancedFragment: View {
 									.focused($isDeviceIdFocused)
 							}
 							
-							VStack(alignment: .leading) {
-								Text("settings_advanced_remote_provisioning_url")
-									.default_text_style_700(styleSize: 15)
-									.padding(.bottom, -5)
+							if evoxRemoteProvisioningEnabled {
+								VStack(alignment: .leading) {
+									Text("settings_advanced_remote_provisioning_url")
+										.default_text_style_700(styleSize: 15)
+										.padding(.bottom, -5)
+									
+									TextField("settings_advanced_remote_provisioning_url", text: $settingsViewModel.remoteProvisioningUrl)
+										.default_text_style(styleSize: 15)
+										.frame(height: 25)
+										.padding(.horizontal, 20)
+										.padding(.vertical, 15)
+										.cornerRadius(60)
+										.overlay(
+											RoundedRectangle(cornerRadius: 60)
+												.inset(by: 0.5)
+												.stroke(isRemoteProvisioningUrlFocused ? Color.orangeMain500 : Color.gray200, lineWidth: 1)
+										)
+										.focused($isRemoteProvisioningUrlFocused)
+								}
 								
-								TextField("settings_advanced_remote_provisioning_url", text: $settingsViewModel.remoteProvisioningUrl)
-									.default_text_style(styleSize: 15)
-									.frame(height: 25)
-									.padding(.horizontal, 20)
-									.padding(.vertical, 15)
-									.cornerRadius(60)
-									.overlay(
-										RoundedRectangle(cornerRadius: 60)
-											.inset(by: 0.5)
-											.stroke(isRemoteProvisioningUrlFocused ? Color.orangeMain500 : Color.gray200, lineWidth: 1)
+								HStack {
+									Spacer()
+									
+									Button(
+										action: {
+											settingsViewModel.downloadAndApplyRemoteProvisioning()
+										}, label: {
+											Text("settings_advanced_download_apply_remote_provisioning")
+												.default_text_style_white_600(styleSize: 15)
+										}
 									)
-									.focused($isRemoteProvisioningUrlFocused)
-							}
-							
-							HStack {
-								Spacer()
-								
-								Button(
-									action: {
-										settingsViewModel.downloadAndApplyRemoteProvisioning()
-									}, label: {
-										Text("settings_advanced_download_apply_remote_provisioning")
-											.default_text_style_white_600(styleSize: 15)
-									}
-								)
-								.padding(.horizontal, 20)
-								.padding(.vertical, 10)
-								.background(settingsViewModel.remoteProvisioningUrl.isEmpty ? Color.orangeMain100 : Color.orangeMain500)
-								.cornerRadius(60)
-								.disabled(settingsViewModel.remoteProvisioningUrl.isEmpty)
+									.padding(.horizontal, 20)
+									.padding(.vertical, 10)
+									.background(settingsViewModel.remoteProvisioningUrl.isEmpty ? Color.orangeMain100 : Color.orangeMain500)
+									.cornerRadius(60)
+									.disabled(settingsViewModel.remoteProvisioningUrl.isEmpty)
+								}
 							}
 						}
 						.padding(.vertical, 20)

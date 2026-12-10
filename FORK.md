@@ -16,6 +16,7 @@
 | Versão EVOX | Linphone de origem |
 |---|---|
 | 0.1.0 | 6.2.5 |
+| 0.2.0 | 6.2.5 |
 
 ## Alterações no núcleo (arquivos do projeto-base)
 
@@ -34,13 +35,30 @@
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone temporário "EVOX" | Identidade visual ainda não definida | 2026-12-09 | Não |
 | `GoogleService-Info.plist`, `msgNotificationService/GoogleService-Info.plist` | Removidos do versionamento (configuração Firebase da Belledonne) | Firebase da EVOX não é commitado | 2026-12-09 | Não |
 | `.gitignore` | Ignora `GoogleService-Info.plist` | Segurança | 2026-12-09 | Não |
-| `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não |
+| `README.md` | Seção de identificação do fork no topo e aviso de marcas EVOX | Transparência GPLv3 | 2026-12-09 | Não |
+| `Linphone/UI/Assistant/AssistantView.swift` | Assistente EVOX: escolha de serviço, login somente usuário/senha e configuração centralizada | Fase 1 | 2026-12-10 | Não |
+| `Linphone/UI/Assistant/Viewmodel/AccountLoginViewModel.swift` | Defaults EVOX, nome "serviço - usuário", conta padrão preservada e sem reset para `sip.linphone.org` | RF-03/RN-03 | 2026-12-10 | Sim (parte) |
+| `Linphone/UI/Main/ContentView.swift` | "Adicionar conta" abre o assistente EVOX | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Core/CoreContext.swift` | Migração não reabilita URLs de logs/versão da Belledonne | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Core/CorePreferences.swift` | Domínio padrão vazio | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Ressources/linphonerc-default` | Vídeo, chat, reuniões, STUN, logs e versão desligados; sem domínio Linphone | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Ressources/linphonerc-factory` | Sem criação de conta Belledonne | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Ressources/assistant_*_default_values` | Defaults do assistente sem serviços da Belledonne | Fase 1 | 2026-12-10 | Não |
+| `Linphone/Utils/ThemeManager.swift` | Cor de destaque EVOX `#BF1276` e tom claro | Identidade EVOX | 2026-12-10 | Não |
+| `Linphone/UI/Main/Fragments/SideMenu.swift` | Oculta Ajuda enquanto as URLs EVOX não existirem | Fase 1 | 2026-12-10 | Não |
+| `Linphone/UI/Main/Settings/Fragments/AccountProfileFragment.swift` | Remove link de exclusão de conta `sip.linphone.org` | Fase 1 | 2026-12-10 | Não |
+| `Linphone/UI/Main/Settings/Fragments/SettingsAdvancedFragment.swift` | Oculta provisionamento remoto | Fora de escopo v1 | 2026-12-10 | Não |
+| `Linphone/Localizable/en.lproj/Localizable.strings`, `pt-BR.lproj/Localizable.strings` | URLs Belledonne vazias e textos EVOX | RF-13 | 2026-12-10 | Não |
+| `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
+| `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
+| `Linphone/Assets.xcassets/illus-belledonne.imageset` | Conteúdo substituído pelo símbolo EVOX (nome do asset mantido) | Remover ilustrações Belledonne | 2026-12-10 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.2.0` | Versionamento EVOX | 2026-12-10 | Não |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
 | Pasta/módulo | Propósito |
 |---|---|
-| — | Nenhuma extensão própria até o momento |
+| `Linphone/UI/Assistant/AssistantView.swift` (seção `EvoxConfig`/`EvoxAssistantView`) | Configuração centralizada e assistente EVOX |
 
 ## Configurações de segurança alteradas em relação ao padrão
 
@@ -52,8 +70,10 @@
 
 ## Pendências
 
-- [ ] Ícone definitivo do app (identidade visual da EVOX ainda não definida). Ícone temporário "EVOX" registrado
-      nos assets; ver `docs/PROGRESS.md` do repositório privado.
+- [x] Ícone EVOX aplicado (símbolo "e" sobre fundo branco, sem transparência).
+- [ ] URLs EVOX de termos, privacidade, ajuda e contato (itens ocultos enquanto vazias).
+- [ ] STUN/TURN próprio da EVOX (vazio; STUN desligado até existir).
+- [ ] Confirmar o transporte/porta UDP 5060 dos dois serviços.
 - [ ] Configuração Firebase da EVOX (`GoogleService-Info.plist` do projeto `br.net.evox.softphone`), criada no
       console do Firebase e fornecida localmente/por secret do CI.
 - [ ] Registrar os App Groups `group.br.net.evox.softphone*` e os Bundle IDs no Apple Developer quando a conta

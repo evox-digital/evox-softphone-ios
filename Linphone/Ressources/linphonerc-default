@@ -2,7 +2,7 @@
 ## Start of default rc
 
 [sip]
-contact="Linphone iPhone" <sip:linphone.iphone@unknown-host>
+contact="EVOX Fone" <sip:evox@unknown-host>
 use_info=0
 use_ipv6=1
 keepalive_period=30000
@@ -13,7 +13,8 @@ media_encryption=none
 update_presence_model_timestamp_before_publish_expires_refresh=1
 use_rfc2833=1
 use_info=1
-rls_uri=sips:rls@sip.linphone.org
+# FORK: no Linphone RLS.
+rls_uri=
 
 [net]
 #Because dynamic bitrate adaption can increase bitrate, we must allow "no limit"
@@ -22,7 +23,11 @@ upload_bw=0
 
 [video]
 size=vga
-automatically_accept=1
+# FORK: video is out of scope for EVOX Fone v1.
+enabled=0
+capture=0
+display=0
+automatically_accept=0
 automatically_initiate=0
 automatically_accept_direction=2 #receive only
 
@@ -36,9 +41,10 @@ host=
 port=443
 
 [misc]
-log_collection_upload_server_url=https://files.linphone.org/http-file-transfer-server/hft.php
-file_transfer_server_url=https://files.linphone.org/http-file-transfer-server/hft.php
-version_check_url_root=https://download.linphone.org/releases
+# FORK: EVOX-owned endpoints are not defined yet; keep them disabled.
+log_collection_upload_server_url=
+file_transfer_server_url=
+version_check_url_root=
 max_calls=10
 history_max_size=100
 conference_layout=1
@@ -54,6 +60,18 @@ return_empty_friends=1
 imdn_to_everybody_threshold=1
 
 [ui]
-contacts_filter=sip.linphone.org
+# FORK: no Linphone domain; EVOX services are set by the EVOX assistant.
+contacts_filter=
+disable_chat_feature=1
+disable_meetings_feature=1
+assistant_hide_create_account=1
+assistant_disable_qr_code=1
+assistant_hide_third_party_account=1
+assistant_third_party_sip_account_domain=
+assistant_third_party_sip_account_transport=udp
+
+[account_creator]
+# FORK: account creation is not available in EVOX Fone v1.
+url=
 
 ## End of default rc

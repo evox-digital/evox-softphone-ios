@@ -1264,7 +1264,7 @@ struct ContentView: View {
 					.zIndex(2)
 					
 					if isShowLoginFragment {
-						LoginFragment(
+						EvoxAssistantView(
 							isShowBack: true,
 							onBackPressed: {
 								withAnimation {

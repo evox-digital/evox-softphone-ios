@@ -3,6 +3,9 @@
 
 > **EVOX Fone** — fork do [Linphone](https://gitlab.linphone.org/BC/public/linphone-iphone), distribuído sob
 > GPLv3. As alterações deste fork estão registradas em [FORK.md](FORK.md).
+>
+> O nome EVOX, o logotipo e o símbolo são marcas da EVOX e não são licenciados sob a GPLv3. O código continua
+> licenciado sob a GPLv3.
 
 ---
 
