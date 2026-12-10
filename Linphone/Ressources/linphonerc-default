@@ -35,6 +35,8 @@ automatically_accept_direction=2 #receive only
 tunnel=disabled
 auto_download_incoming_voice_recordings=1
 auto_download_incoming_icalendars=1
+# FORK: EVOX v1 has no remote provisioning from URI handlers.
+auto_apply_provisioning_config_uri_handler=0
 
 [tunnel]
 host=

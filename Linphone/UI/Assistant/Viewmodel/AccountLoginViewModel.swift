@@ -28,6 +28,8 @@ class AccountLoginViewModel: ObservableObject {
 	@Published var passwd: String = ""
 	// FORK: the EVOX assistant sets the fixed service domain and transport.
 	@Published var domain: String = ""
+	// FORK: EVOX login accepts a username only; the service domain must never be overridden.
+	var fixedDomain = false
 	@Published var displayName: String = ""
 	@Published var accountLabel: String = ""
 	@Published var transportType: String = "UDP"
@@ -50,13 +52,18 @@ class AccountLoginViewModel: ObservableObject {
 			}
 			do {
 				// Parse synchronously: the username can be entered as a full SIP address
-				// (username@domain) and the parsed values are used right below
+				// (username@domain) and the parsed values are used right below.
+				// FORK: the EVOX login keeps the EVOX service domain; only the username is used.
 				var username = self.username
 				var domain = self.domain
-				let usernameWithDomain = self.username.split(separator: "@")
-				if usernameWithDomain.count > 1 {
-					username = String(usernameWithDomain.first ?? "")
-					domain = String(usernameWithDomain.last ?? "")
+				if !self.fixedDomain {
+					let usernameWithDomain = self.username.split(separator: "@")
+					if usernameWithDomain.count > 1 {
+						username = String(usernameWithDomain.first ?? "")
+						domain = String(usernameWithDomain.last ?? "")
+					}
+				} else {
+					username = self.username.trimmingCharacters(in: .whitespaces)
 				}
 
 				// FORK: EVOX always uses the EVOX-safe assistant defaults.

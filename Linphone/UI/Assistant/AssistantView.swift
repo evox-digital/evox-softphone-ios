@@ -92,6 +92,8 @@ struct EvoxAssistantView: View {
 							accountLoginViewModel.domain = service.server
 							accountLoginViewModel.transportType = service.transport
 							accountLoginViewModel.accountLabel = service.name
+							// FORK: the EVOX login never changes the selected service domain.
+							accountLoginViewModel.fixedDomain = true
 							selectedService = service
 						}, onBack: isShowBack ? onBackPressed : nil)
 					}
@@ -183,8 +185,14 @@ struct EvoxLoginView: View {
 	@FocusState private var isNameFocused: Bool
 	@FocusState private var isPasswordFocused: Bool
 
+	// FORK: EVOX takes a username only; SIP URI separators would change the target server.
+	private var isValidUsername: Bool {
+		let forbidden = CharacterSet(charactersIn: "@:/").union(.whitespacesAndNewlines)
+		return !viewModel.username.isEmpty && viewModel.username.rangeOfCharacter(from: forbidden) == nil
+	}
+
 	private var canLogin: Bool {
-		!viewModel.username.isEmpty && !viewModel.passwd.isEmpty && !coreContext.loggingInProgress
+		isValidUsername && !viewModel.passwd.isEmpty && !coreContext.loggingInProgress
 	}
 
 	var body: some View {

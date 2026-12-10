@@ -724,6 +724,12 @@ enum AppServices {
 	
 	static func setupConfigIfNeeded() {
 		Log.info("Checking if linphonerc file exists already. If not, creating one as a copy of linphonerc-default")
+		// FORK: SIP credentials (linphonerc) and SDK logs live in the App Group; never back them up.
+		if var groupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedMainViewModel.appGroupName) {
+			var values = URLResourceValues()
+			values.isExcludedFromBackup = true
+			try? groupUrl.setResourceValues(values)
+		}
 		if let rcDir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedMainViewModel.appGroupName)?
 			.appendingPathComponent("Library/Preferences/linphone") {
 			let rcFileUrl = rcDir.appendingPathComponent("linphonerc")

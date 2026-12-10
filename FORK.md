@@ -53,6 +53,10 @@
 | `Linphone/Localizable/*.lproj/Localizable.strings` | URLs e links da Belledonne esvaziados em todos os idiomas; mensagem de remoção de conta com texto EVOX | RF-13 | 2026-12-10 | Não |
 | `Linphone/UI/Assistant/AssistantView.swift` | Estado desabilitado do botão "Entrar" legível (texto `#5E5160` sobre `#F3E6EE`) e correção de caracteres corrompidos | Contraste/acessibilidade | 2026-12-10 | Não |
 | `Linphone/UI/Assistant/AssistantView.swift` | Comentário do transporte confirmado (UDP 5060) | Fase 1.1 | 2026-12-10 | Não |
+| `Linphone/Info.plist` | Removido o esquema `linphone-config` das URL schemes (provisionamento remoto fora do escopo v1) | Segurança (A-01) | 2026-12-10 | Não |
+| `Linphone/Ressources/linphonerc-default`, `linphonerc-factory` | `auto_apply_provisioning_config_uri_handler=0` | Segurança (A-01) | 2026-12-10 | Não |
+| `Linphone/UI/Assistant/AssistantView.swift`, `Viewmodel/AccountLoginViewModel.swift` | Domínio fixo do serviço no login EVOX e usuário sem `@`/`:`/`/`/espaços` | Segurança (A-02) | 2026-12-10 | Sim (parte) |
+| `Linphone/Core/CoreContext.swift` | Container do App Group (linphonerc e logs) excluído do backup | Segurança (A-03) | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/illus-belledonne.imageset` | Conteúdo substituído pelo símbolo EVOX (nome do asset mantido) | Remover ilustrações Belledonne | 2026-12-10 | Não |

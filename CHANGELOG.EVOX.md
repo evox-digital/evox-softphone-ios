@@ -13,6 +13,12 @@
 
 - Caracteres corrompidos ("serviço", "Usuário") no assistente EVOX.
 
+### Segurança
+
+- Provisionamento remoto: esquema `linphone-config` removido e aplicação automática desligada.
+- Domínio do serviço fixo no login EVOX; usuário com `@`, `:`, `/` ou espaços é recusado.
+- Container do App Group (credencial SIP/HA1 e logs) excluído do backup.
+
 ## [0.2.0] — 2026-12-10
 
 ### Adicionado
