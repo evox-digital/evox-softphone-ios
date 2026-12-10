@@ -641,10 +641,10 @@
 "website_terms_and_conditions_url" = "";
 "website_translate_weblate_url" = "";
 "welcome_carousel_skip" = "Skip";
-"welcome_page_1_message" = "A **secured**, **open source** and **French** communication app.";
-"welcome_page_2_message" = "Your communications are safe thanks to our **end-to-end encryption**.";
-"welcome_page_2_title" = "Secured";
-"welcome_page_3_message" = "A **free** and open source application since **2001**.";
+"welcome_page_1_message" = "Voice calls for your **EVOX** line, wherever you are.";
+"welcome_page_2_message" = "Your calls use the security provided by your **EVOX** service.";
+"welcome_page_2_title" = "Calls";
+"welcome_page_3_message" = "An **open source** app based on **Linphone** (GPLv3).";
 "welcome_page_3_title" = "Open source";
 "welcome_page_subtitle" = "in %@";
 "welcome_page_title" = "Welcome";

@@ -222,8 +222,8 @@
 "username_error" = "Errore nel nome utente";
 "Voicemail" = "Segreteria telefonica";
 "New message" = "Nuovo messaggio";
-"welcome_page_2_message" = "Le tue comunicazioni sono al sicuro grazie alla **cifratura end-to-end**.";
-"welcome_page_3_message" = "Un'applicazione **gratuita** e open source dal **2001**.";
+"welcome_page_2_message" = "Le tue chiamate usano la sicurezza del servizio **EVOX**.";
+"welcome_page_3_message" = "App **open source** basata su **Linphone** (GPLv3).";
 "welcome_page_subtitle" = "in %@";
 "You will change this mode later" = "Potrai cambiare questa modalità in seguito";
 "early_push_missed_call_title" = "Chiamata persa";
@@ -247,7 +247,7 @@
 "website_contact_url" = "";
 "website_user_guide_url" = "";
 "welcome_carousel_skip" = "Salta";
-"welcome_page_1_message" = "Un'app di comunicazione **sicura**, **open source** e **francese**.";
+"welcome_page_1_message" = "Chiamate vocali dalla tua linea **EVOX**, ovunque tu sia.";
 "website_translate_weblate_url" = "";
 "welcome_page_title" = "Benvenuto";
 ": %@" = ": %@";
@@ -626,7 +626,7 @@
 "settings_developer_cleared_auth_info_toast" = "Dati di autenticazione orfani rimossi";
 "sip_address_domain" = "Dominio";
 "start" = "Avvia";
-"welcome_page_2_title" = "Sicura";
+"welcome_page_2_title" = "Chiamate";
 "welcome_page_3_title" = "Open source";
 "settings_title" = "Impostazioni";
 "settings_security_title" = "Sicurezza";

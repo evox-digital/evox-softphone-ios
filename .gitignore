@@ -1,5 +1,7 @@
 # FORK: EVOX Firebase configuration is local/CI-secret only.
 GoogleService-Info.plist
+# FORK: test credentials must never be committed.
+scripts/test-credentials.env
 Linphone.xcworkspace
 Pods
 Podfile.lock

@@ -84,7 +84,7 @@
 "settings_contacts_ldap_bind_dn_title" = "Bind DN";
 "settings_contacts_ldap_password_title" = "Senha";
 "settings_meetings_layout_mosaic_label" = "Mosaico";
-"welcome_page_2_title" = "Seguro";
+"welcome_page_2_title" = "Chamadas";
 "welcome_page_title" = "Bem vindo";
 "account_settings_audio_video_conference_factory_uri_title" = "URI da fábrica de conferências de áudio/vídeo";
 "account_settings_avpf_title" = "AVPF";
@@ -518,9 +518,9 @@
 "[https://sip.linphone.org](https://sip.linphone.org)" = "";
 ": %@" = ": %@";
 "welcome_carousel_skip" = "Pular";
-"welcome_page_1_message" = "Um aplicativo de comunicação **seguro**, de **código aberto** e **francês**.";
-"welcome_page_2_message" = "Suas comunicações estão seguras graças à nossa **criptografia de ponta a ponta**.";
-"welcome_page_3_message" = "Um aplicativo **gratuito** e de código aberto desde **2001**.";
+"welcome_page_1_message" = "Chamadas de voz da sua linha **EVOX**, onde você estiver.";
+"welcome_page_2_message" = "Suas chamadas usam a segurança do serviço **EVOX**.";
+"welcome_page_3_message" = "Aplicativo de **código aberto** baseado no **Linphone** (GPLv3).";
 "You will change this mode later" = "Você mudará este modo mais tarde";
 "dialog_do_not_show_anymore" = "Não mostrar este diálogo novamente";
 "settings_contacts_ldap_enabled_title" = "Ativado";

@@ -57,6 +57,9 @@
 | `Linphone/Ressources/linphonerc-default`, `linphonerc-factory` | `auto_apply_provisioning_config_uri_handler=0` | Segurança (A-01) | 2026-12-10 | Não |
 | `Linphone/UI/Assistant/AssistantView.swift`, `Viewmodel/AccountLoginViewModel.swift` | Domínio fixo do serviço no login EVOX e usuário sem `@`/`:`/`/`/espaços` | Segurança (A-02) | 2026-12-10 | Sim (parte) |
 | `Linphone/Core/CoreContext.swift` | Container do App Group (linphonerc e logs) excluído do backup | Segurança (A-03) | 2026-12-10 | Não |
+| `Linphone/Fonts/Poppins-*.ttf`, `Inter-*.ttf`, `OFL-*.txt`; `Linphone/Info.plist` (`UIAppFonts`); `LinphoneApp.xcodeproj/project.pbxproj` | Fontes Inter/Poppins (licença OFL) e créditos, registradas no app | Fase 1.2 | 2026-12-10 | Não |
+| `Linphone/Localizable/*.lproj/Localizable.strings` | Textos das boas-vindas sem promessa de criptografia | Fase 1.2 (A.3) | 2026-12-10 | Não |
+| `.gitignore` | `scripts/test-credentials.env` ignorado | Segurança (M-05) | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/illus-belledonne.imageset` | Conteúdo substituído pelo símbolo EVOX (nome do asset mantido) | Remover ilustrações Belledonne | 2026-12-10 | Não |

@@ -262,7 +262,7 @@
 "start" = "Старт";
 "uri_handler_config_success_toast" = "Конфігурацію успішно застосовано";
 "username" = "Ім'я користувача";
-"welcome_page_2_title" = "Захищений";
+"welcome_page_2_title" = "Виклики";
 "welcome_page_3_title" = "Відкритий код";
 "call_not_encrypted" = "Дзвінок не зашифровано";
 "contacts_list_all_contacts_title" = "Усі контакти";
@@ -410,11 +410,11 @@
 "account_settings_mwi_uri_title" = "URI сервера MWI (індикатор очікування повідомлення)";
 "help_about_title" = "Про Linphone";
 "settings_calls_calibrate_echo_canceller_done" = "%@ мс";
-"welcome_page_1_message" = "**Захищений**, **з відкритим вихідним кодом** та **французький** застосунок для спілкування.";
+"welcome_page_1_message" = "Голосові виклики з вашої лінії **EVOX**, де б ви не були.";
 "help_dialog_update_available_message" = "Доступна нова версія %@. Бажаєте оновити?";
 "website_user_guide_url" = "";
 "website_privacy_policy_url" = "";
-"welcome_page_3_message" = "**Безкоштовний** застосунок з відкритим кодом з **2001 року**.";
+"welcome_page_3_message" = "Застосунок з **відкритим вихідним кодом** на основі **Linphone** (GPLv3).";
 "welcome_page_subtitle" = "в %@";
 "Chiffrement de bout en bout de tous vos échanges, grâce au mode default vos communications sont à l’abri des regards." = "Наскрізне шифрування всіх ваших повідомлень, завдяки режиму за замовчуванням ваші повідомлення захищені від сторонніх очей.";
 "conference_name_error" = "Помилка назви конференції";
@@ -512,7 +512,7 @@
 "Interoperable" = "Сумісний";
 "website_terms_and_conditions_url" = "";
 "welcome_carousel_skip" = "Пропустити";
-"welcome_page_2_message" = "Ваше спілкування убезпечене завдяки нашому **наскрізному шифруванню**.";
+"welcome_page_2_message" = "Ваші виклики використовують захист сервісу **EVOX**.";
 "You will change this mode later" = "Ви зміните цей режим пізніше";
 "ZRTP" = "ZRTP";
 "conversation_take_picture_label" = "Зробити фото";

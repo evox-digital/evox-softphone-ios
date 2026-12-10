@@ -636,10 +636,10 @@
 "website_terms_and_conditions_url" = "";
 "website_translate_weblate_url" = "";
 "welcome_carousel_skip" = "Passer";
-"welcome_page_1_message" = "Une application de communication **sécurisée**, **open source** et **française**.";
-"welcome_page_2_message" = "Vos communications sont en sécurité grâce au **chiffrement de bout en bout**.";
-"welcome_page_2_title" = "Sécurisé";
-"welcome_page_3_message" = "Une application open source et un **service gratuit** depuis **2001**.";
+"welcome_page_1_message" = "Appels vocaux depuis votre ligne **EVOX**, où que vous soyez.";
+"welcome_page_2_message" = "Vos appels utilisent la sécurité du service **EVOX**.";
+"welcome_page_2_title" = "Appels";
+"welcome_page_3_message" = "Application **open source** basée sur **Linphone** (GPLv3).";
 "welcome_page_3_title" = "Open source";
 "welcome_page_subtitle" = "sur %@";
 "welcome_page_title" = "Bienvenue";
