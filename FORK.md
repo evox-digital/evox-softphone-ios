@@ -17,6 +17,7 @@
 |---|---|
 | 0.1.0 | 6.2.5 |
 | 0.2.0 | 6.2.5 |
+| 0.2.1 | 6.2.5 |
 
 ## Alterações no núcleo (arquivos do projeto-base)
 
@@ -49,10 +50,14 @@
 | `Linphone/UI/Main/Settings/Fragments/AccountProfileFragment.swift` | Remove link de exclusão de conta `sip.linphone.org` | Fase 1 | 2026-12-10 | Não |
 | `Linphone/UI/Main/Settings/Fragments/SettingsAdvancedFragment.swift` | Oculta provisionamento remoto | Fora de escopo v1 | 2026-12-10 | Não |
 | `Linphone/Localizable/en.lproj/Localizable.strings`, `pt-BR.lproj/Localizable.strings` | URLs Belledonne vazias e textos EVOX | RF-13 | 2026-12-10 | Não |
+| `Linphone/Localizable/*.lproj/Localizable.strings` | URLs e links da Belledonne esvaziados em todos os idiomas; mensagem de remoção de conta com texto EVOX | RF-13 | 2026-12-10 | Não |
+| `Linphone/UI/Assistant/AssistantView.swift` | Estado desabilitado do botão "Entrar" legível (texto `#5E5160` sobre `#F3E6EE`) e correção de caracteres corrompidos | Contraste/acessibilidade | 2026-12-10 | Não |
+| `Linphone/UI/Assistant/AssistantView.swift` | Comentário do transporte confirmado (UDP 5060) | Fase 1.1 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/illus-belledonne.imageset` | Conteúdo substituído pelo símbolo EVOX (nome do asset mantido) | Remover ilustrações Belledonne | 2026-12-10 | Não |
 | `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.2.0` | Versionamento EVOX | 2026-12-10 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.2.1` | Versionamento EVOX | 2026-12-10 | Não |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
@@ -73,7 +78,7 @@
 - [x] Ícone EVOX aplicado (símbolo "e" sobre fundo branco, sem transparência).
 - [ ] URLs EVOX de termos, privacidade, ajuda e contato (itens ocultos enquanto vazias).
 - [ ] STUN/TURN próprio da EVOX (vazio; STUN desligado até existir).
-- [ ] Confirmar o transporte/porta UDP 5060 dos dois serviços.
+- [x] Transporte/porta confirmados pela EVOX em 2026-12-09: UDP 5060 em `sip.evox.net.br` e `suite.evox.net.br`.
 - [ ] Configuração Firebase da EVOX (`GoogleService-Info.plist` do projeto `br.net.evox.softphone`), criada no
       console do Firebase e fornecida localmente/por secret do CI.
 - [ ] Registrar os App Groups `group.br.net.evox.softphone*` e os Bundle IDs no Apple Developer quando a conta
