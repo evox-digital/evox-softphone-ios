@@ -18,6 +18,7 @@
 | 0.1.0 | 6.2.5 |
 | 0.2.0 | 6.2.5 |
 | 0.2.1 | 6.2.5 |
+| 0.3.0 | 6.2.5 |
 
 ## Alterações no núcleo (arquivos do projeto-base)
 
@@ -57,17 +58,33 @@
 | `Linphone/Ressources/linphonerc-default`, `linphonerc-factory` | `auto_apply_provisioning_config_uri_handler=0` | Segurança (A-01) | 2026-12-10 | Não |
 | `Linphone/UI/Assistant/AssistantView.swift`, `Viewmodel/AccountLoginViewModel.swift` | Domínio fixo do serviço no login EVOX e usuário sem `@`/`:`/`/`/espaços` | Segurança (A-02) | 2026-12-10 | Sim (parte) |
 | `Linphone/Core/CoreContext.swift` | Container do App Group (linphonerc e logs) excluído do backup | Segurança (A-03) | 2026-12-10 | Não |
+| `Linphone/Fonts/Poppins-*.ttf`, `Inter-*.ttf`, `OFL-*.txt`; `Linphone/Info.plist` (`UIAppFonts`); `LinphoneApp.xcodeproj/project.pbxproj` | Fontes Inter/Poppins (licença OFL) e créditos, registradas no app | Fase 1.2 | 2026-12-10 | Não |
+| `Linphone/Localizable/*.lproj/Localizable.strings` | Textos das boas-vindas sem promessa de criptografia | Fase 1.2 (A.3) | 2026-12-10 | Não |
+| `.gitignore` | `scripts/test-credentials.env` ignorado | Segurança (M-05) | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/AppIcon.appiconset/1024x1024.png` | Ícone EVOX 1024×1024 sem transparência | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/evox-logo-horizontal.imageset`, `evox-symbol.imageset` | Logotipo e símbolo EVOX | RF-12 | 2026-12-10 | Não |
 | `Linphone/Assets.xcassets/illus-belledonne.imageset` | Conteúdo substituído pelo símbolo EVOX (nome do asset mantido) | Remover ilustrações Belledonne | 2026-12-10 | Não |
 | `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.2.0` | Versionamento EVOX | 2026-12-10 | Não |
 | `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.2.1` | Versionamento EVOX | 2026-12-10 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` | `MARKETING_VERSION` `0.3.0`; arquivos `Linphone/UI/Evox/*.swift` no target | Versionamento EVOX / Fase 1.2 | 2026-12-10 | Não |
+| `LinphoneApp.xcodeproj/project.pbxproj` | Removido `INFOPLIST_KEY_UIUserInterfaceStyle = Light` | Tema escuro (RF-14) | 2026-12-10 | Não |
+| `Linphone/LinphoneApp.swift` | `EvoxMainView` no lugar do `ContentView` apenas no ponto de entrada; `preferredColorScheme` global; atalho de demonstração só em DEBUG | Fase 1.2 (RF-12/RF-14) | 2026-12-10 | Não |
+| `Linphone/TelecomManager/TelecomManager.swift` | `nextCallAccount`: usa a conta escolhida no discador apenas na chamada seguinte (`CallParams.account`) | Discador "Ligar por" (RF-12) | 2026-12-10 | Sim (parte) |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
 | Pasta/módulo | Propósito |
 |---|---|
 | `Linphone/UI/Assistant/AssistantView.swift` (seção `EvoxConfig`/`EvoxAssistantView`) | Configuração centralizada e assistente EVOX |
+| `Linphone/UI/Evox/EvoxTheme.swift` | Tokens de cor (claro/escuro), tipografia EVOX e preferência de aparência persistida |
+| `Linphone/UI/Evox/EvoxMainView.swift` | Shell EVOX (Início, barra inferior, discador, chamada, configurações) e estado de demonstração só em DEBUG |
+| `Linphone/UI/Evox/EvoxComponents.swift` | Componentes reutilizáveis (cartões de linha, recentes, anéis, botões) |
+| `Linphone/UI/Evox/EvoxHomeView.swift` | Início "Suas linhas" com linhas e recentes |
+| `Linphone/UI/Evox/EvoxDialerView.swift` | Discador em painel com "Ligar por" e teclado |
+| `Linphone/UI/Evox/EvoxCallView.swift` | Tela "Em chamada" (reaproveita `CallViewModel`, dialer DTMF e transferência do upstream) |
+| `Linphone/UI/Evox/EvoxSettingsView.swift` | Configurações, Aparência, Minhas linhas e Sobre |
+| `Linphone/UI/Evox/EvoxContactsView.swift` | Contatos com tokens EVOX (lista e detalhe) |
+| `Linphone/UI/Evox/EvoxHistoryView.swift` | Histórico com tokens EVOX |
 
 ## Configurações de segurança alteradas em relação ao padrão
 

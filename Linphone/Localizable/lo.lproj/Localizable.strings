@@ -617,10 +617,10 @@
 "website_terms_and_conditions_url" = "";
 "website_translate_weblate_url" = "";
 "welcome_carousel_skip" = "ຂ້າມ";
-"welcome_page_1_message" = "ແອັບຯສື່ສານທີ່ **ປອດໄພ**, **ໂອເພນຊອດ** ແລະ ມາຈາກ **ຝຣັ່ງ**.";
-"welcome_page_2_message" = "ການສື່ສານຂອງເຈົ້າປອດໄພດ້ວຍ **ການເຂົ້າລະຫັດແບບຕົ້ນທາງຫາປາຍທາງ**.";
-"welcome_page_2_title" = "ປອດໄພ";
-"welcome_page_3_message" = "ແອັບຯ **ຟຣີ** ແລະ ເປັນໂອເພນຊອດຕັ້ງແຕ່ປີ **2001**.";
+"welcome_page_1_message" = "ການໂທດ້ວຍສຽງຈາກສາຍ **EVOX** ຂອງທ່ານ, ທຸກບ່ອນທີ່ທ່ານຢູ່.";
+"welcome_page_2_message" = "ການໂທຂອງທ່ານໃຊ້ຄວາມປອດໄພຂອງບໍລິການ **EVOX**.";
+"welcome_page_2_title" = "ການໂທ";
+"welcome_page_3_message" = "ແອັບ **ໂອເພນຊອດ** ທີ່ອີງໃສ່ **Linphone** (GPLv3).";
 "welcome_page_3_title" = "ໂອເພນຊອດ";
 "welcome_page_subtitle" = "ໃນ %@";
 "welcome_page_title" = "ຍິນດີຕ້ອນຮັບ";

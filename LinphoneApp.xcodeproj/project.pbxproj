@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E0A1B2C3D4E5F60000000011 /* EvoxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000002 /* EvoxTheme.swift */; };
+		E0A1B2C3D4E5F60000000012 /* EvoxComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000003 /* EvoxComponents.swift */; };
+		E0A1B2C3D4E5F60000000013 /* EvoxMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000004 /* EvoxMainView.swift */; };
+		E0A1B2C3D4E5F60000000014 /* EvoxHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000005 /* EvoxHomeView.swift */; };
+		E0A1B2C3D4E5F60000000015 /* EvoxDialerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000006 /* EvoxDialerView.swift */; };
+		E0A1B2C3D4E5F60000000016 /* EvoxCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000007 /* EvoxCallView.swift */; };
+		E0A1B2C3D4E5F60000000017 /* EvoxSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000008 /* EvoxSettingsView.swift */; };
+		E0A1B2C3D4E5F60000000018 /* EvoxContactsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F60000000009 /* EvoxContactsView.swift */; };
+		E0A1B2C3D4E5F60000000019 /* EvoxHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A1B2C3D4E5F6000000000A /* EvoxHistoryView.swift */; };
 		660AAF7F2B839272004C0FA6 /* msgNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 660AAF7B2B839271004C0FA6 /* msgNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		660D8A712B517D260092694D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 660D8A702B517D260092694D /* GoogleService-Info.plist */; };
 		6613A0AE2BAEB7DF008923A4 /* MeetingFragment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6613A0AD2BAEB7DF008923A4 /* MeetingFragment.swift */; };
@@ -204,6 +213,12 @@
 		D7D24D162AC1B4E800C6F35B /* NotoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */; };
 		D7D24D172AC1B4E800C6F35B /* NotoSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */; };
 		D7D24D182AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */; };
+		E0F000022AC1B4E800C6F35B /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F000012AC1B4E800C6F35B /* Poppins-Medium.ttf */; };
+		E0F000042AC1B4E800C6F35B /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F000032AC1B4E800C6F35B /* Poppins-SemiBold.ttf */; };
+		E0F000062AC1B4E800C6F35B /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F000052AC1B4E800C6F35B /* Poppins-Bold.ttf */; };
+		E0F000082AC1B4E800C6F35B /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F000072AC1B4E800C6F35B /* Inter-Regular.ttf */; };
+		E0F0000A2AC1B4E800C6F35B /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F000092AC1B4E800C6F35B /* Inter-Medium.ttf */; };
+		E0F0000C2AC1B4E800C6F35B /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0F0000B2AC1B4E800C6F35B /* Inter-SemiBold.ttf */; };
 		D7D3007A2F684EAF00836032 /* ConversationDeleteMessageBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D300792F684EAE00836032 /* ConversationDeleteMessageBottomSheet.swift */; };
 		D7D5AD7F2DD34F0E00016721 /* AppAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D7D5AD7E2DD34F0E00016721 /* AppAuth */; };
 		D7D5AD812DD34F1A00016721 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = D7D5AD802DD34F1A00016721 /* FirebaseAnalytics */; };
@@ -292,6 +307,15 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E0A1B2C3D4E5F60000000002 /* EvoxTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxTheme.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000003 /* EvoxComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxComponents.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000004 /* EvoxMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxMainView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000005 /* EvoxHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxHomeView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000006 /* EvoxDialerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxDialerView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000007 /* EvoxCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxCallView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000008 /* EvoxSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxSettingsView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F60000000009 /* EvoxContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxContactsView.swift; sourceTree = "<group>"; };
+		E0A1B2C3D4E5F6000000000A /* EvoxHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvoxHistoryView.swift; sourceTree = "<group>"; };
 		660AAF7B2B839271004C0FA6 /* msgNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = msgNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		660AAF842B8392E0004C0FA6 /* msgNotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = msgNotificationService.entitlements; sourceTree = "<group>"; };
 		660D8A702B517D260092694D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -500,6 +524,12 @@
 		D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-SemiBold.ttf"; sourceTree = "<group>"; };
 		D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-Bold.ttf"; sourceTree = "<group>"; };
 		D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-ExtraBold.ttf"; sourceTree = "<group>"; };
+		E0F000012AC1B4E800C6F35B /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		E0F000032AC1B4E800C6F35B /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
+		E0F000052AC1B4E800C6F35B /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		E0F000072AC1B4E800C6F35B /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.ttf"; sourceTree = "<group>"; };
+		E0F000092AC1B4E800C6F35B /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.ttf"; sourceTree = "<group>"; };
+		E0F0000B2AC1B4E800C6F35B /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.ttf"; sourceTree = "<group>"; };
 		D7D300792F684EAE00836032 /* ConversationDeleteMessageBottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationDeleteMessageBottomSheet.swift; sourceTree = "<group>"; };
 		D7D67B682F601F6100DD9976 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Base; path = Base.lproj/AppIntentVocabulary.plist; sourceTree = "<group>"; };
 		D7D67B6C2F601F6C00DD9976 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = en; path = en.lproj/AppIntentVocabulary.plist; sourceTree = "<group>"; };
@@ -834,6 +864,7 @@
 			children = (
 				D719ABCA2ABC761800B41C10 /* Assistant */,
 				D7B5678C2B28883700DE63EB /* Call */,
+				E0A1B2C3D4E5F60000000001 /* Evox */,
 				D719ABC62ABC6F0200B41C10 /* Main */,
 				D7702EF02AC7200600557C00 /* Welcome */,
 			);
@@ -876,6 +907,22 @@
 				D719ABCB2ABC769C00B41C10 /* AssistantView.swift */,
 			);
 			path = Assistant;
+			sourceTree = "<group>";
+		};
+		E0A1B2C3D4E5F60000000001 /* Evox */ = {
+			isa = PBXGroup;
+			children = (
+				E0A1B2C3D4E5F60000000002 /* EvoxTheme.swift */,
+				E0A1B2C3D4E5F60000000003 /* EvoxComponents.swift */,
+				E0A1B2C3D4E5F60000000004 /* EvoxMainView.swift */,
+				E0A1B2C3D4E5F60000000005 /* EvoxHomeView.swift */,
+				E0A1B2C3D4E5F60000000006 /* EvoxDialerView.swift */,
+				E0A1B2C3D4E5F60000000007 /* EvoxCallView.swift */,
+				E0A1B2C3D4E5F60000000008 /* EvoxSettingsView.swift */,
+				E0A1B2C3D4E5F60000000009 /* EvoxContactsView.swift */,
+				E0A1B2C3D4E5F6000000000A /* EvoxHistoryView.swift */,
+			);
+			path = Evox;
 			sourceTree = "<group>";
 		};
 		D719ABCD2ABC777600B41C10 /* Viewmodel */ = {
@@ -1221,6 +1268,12 @@
 				D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */,
 				D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */,
 				D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */,
+				E0F000012AC1B4E800C6F35B /* Poppins-Medium.ttf */,
+				E0F000032AC1B4E800C6F35B /* Poppins-SemiBold.ttf */,
+				E0F000052AC1B4E800C6F35B /* Poppins-Bold.ttf */,
+				E0F000072AC1B4E800C6F35B /* Inter-Regular.ttf */,
+				E0F000092AC1B4E800C6F35B /* Inter-Medium.ttf */,
+				E0F0000B2AC1B4E800C6F35B /* Inter-SemiBold.ttf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -1538,6 +1591,12 @@
 				D7D24D142AC1B4E800C6F35B /* NotoSans-Regular.ttf in Resources */,
 				D7BC10D72F4EF25400F09BDA /* incoming_chat.wav in Resources */,
 				D7D24D182AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf in Resources */,
+				E0F000022AC1B4E800C6F35B /* Poppins-Medium.ttf in Resources */,
+				E0F000042AC1B4E800C6F35B /* Poppins-SemiBold.ttf in Resources */,
+				E0F000062AC1B4E800C6F35B /* Poppins-Bold.ttf in Resources */,
+				E0F000082AC1B4E800C6F35B /* Inter-Regular.ttf in Resources */,
+				E0F0000A2AC1B4E800C6F35B /* Inter-Medium.ttf in Resources */,
+				E0F0000C2AC1B4E800C6F35B /* Inter-SemiBold.ttf in Resources */,
 				D7D24D152AC1B4E800C6F35B /* NotoSans-Light.ttf in Resources */,
 				D7FC8E4A2EBA12F90080C09D /* Launch Screen.storyboard in Resources */,
 				D737AEEF2DA011F2005C1280 /* Localizable.strings in Resources */,
@@ -1642,6 +1701,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0A1B2C3D4E5F60000000011 /* EvoxTheme.swift in Sources */,
+				E0A1B2C3D4E5F60000000012 /* EvoxComponents.swift in Sources */,
+				E0A1B2C3D4E5F60000000013 /* EvoxMainView.swift in Sources */,
+				E0A1B2C3D4E5F60000000014 /* EvoxHomeView.swift in Sources */,
+				E0A1B2C3D4E5F60000000015 /* EvoxDialerView.swift in Sources */,
+				E0A1B2C3D4E5F60000000016 /* EvoxCallView.swift in Sources */,
+				E0A1B2C3D4E5F60000000017 /* EvoxSettingsView.swift in Sources */,
+				E0A1B2C3D4E5F60000000018 /* EvoxContactsView.swift in Sources */,
+				E0A1B2C3D4E5F60000000019 /* EvoxHistoryView.swift in Sources */,
 				D7C3650E2AF15BF200FE6142 /* PhotoPicker.swift in Sources */,
 				D795F57E2EC5F9500022C17D /* RecordingsListFragment.swift in Sources */,
 				D7BC10D92F4EF65900F09BDA /* AudioMode.swift in Sources */,
@@ -1961,7 +2029,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) -DUSE_CRASHLYTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.msgNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2004,7 +2072,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) -DUSE_CRASHLYTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.msgNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2298,12 +2366,11 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.3;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) -DUSE_CRASHLYTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2360,12 +2427,11 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.3;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) -DUSE_CRASHLYTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2399,7 +2465,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.linphoneExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2433,7 +2499,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.linphoneExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2466,7 +2532,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.intentsExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2502,7 +2568,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = br.net.evox.softphone.intentsExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;

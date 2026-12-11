@@ -225,6 +225,7 @@ struct AppView: View {
 	@StateObject private var navigationManager = NavigationManager()
 	@StateObject private var telecomManager = TelecomManager.shared
 	@StateObject private var sharedMainViewModel = SharedMainViewModel.shared
+	@ObservedObject private var evoxAppearance = EvoxAppearanceStore.shared
 
 	var body: some View {
 		RootView(
@@ -238,6 +239,8 @@ struct AppView: View {
 		.environmentObject(navigationManager)
 		.environmentObject(telecomManager)
 		.environmentObject(sharedMainViewModel)
+		// FORK: EVOX appearance (dark by default, light optional) applied to the whole app.
+		.preferredColorScheme(evoxAppearance.appearance.colorScheme)
 		.onChange(of: scenePhase) { newPhase in
 			if !telecomManager.callInProgress {
 				switch newPhase {
@@ -271,6 +274,8 @@ struct RootView: View {
 						WelcomeView()
 						ToastView().zIndex(3)
 					}
+					// FORK: onboarding follows the light EVOX reference even when the app theme is dark.
+					.preferredColorScheme(.light)
 					.onAppear {
 						appDelegate.coreContext = coreContext
 					}
@@ -279,6 +284,7 @@ struct RootView: View {
 						AssistantView()
 						ToastView().zIndex(3)
 					}
+					.preferredColorScheme(.light)
 					.onAppear {
 						appDelegate.coreContext = coreContext
 					}
@@ -347,11 +353,14 @@ struct RootView: View {
 	
 	
 	var showWelcome: Bool {
-		!sharedMainViewModel.welcomeViewDisplayed
+		// FORK: EVOX screenshot demo state never shows the welcome/assistant screens.
+		!EvoxDemo.isEnabled && !sharedMainViewModel.welcomeViewDisplayed
 	}
 
 	var showAssistant: Bool {
-		(coreContext.codeScannerIsOpen && coreContext.accounts.isEmpty)
+		// FORK: EVOX screenshot demo state bypasses the assistant to reach the EVOX shell.
+		if EvoxDemo.isEnabled { return false }
+		return (coreContext.codeScannerIsOpen && coreContext.accounts.isEmpty)
 		|| (coreContext.coreIsStarted && coreContext.accounts.isEmpty)
 		|| sharedMainViewModel.displayProfileMode
 	}
@@ -371,7 +380,8 @@ struct MainViewSwitcher: View {
 	
 	@ViewBuilder
 	func selectedMainView() -> some View {
-		ContentView()
+		// FORK: EVOX shell replaces ContentView only at the entry point (PRD section 7.1).
+		EvoxMainView()
 			.onAppear {
 				appDelegate.coreContext = coreContext
 				appDelegate.navigationManager = navigationManager
