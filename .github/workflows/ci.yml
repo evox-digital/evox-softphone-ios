@@ -122,14 +122,29 @@ jobs:
           mkdir -p evox-screenshots
           for THEME in dark light; do
             for SCREEN in home dialer call settings contacts history assistant; do
+              LOG="evox-screenshots/app-$THEME-$SCREEN.log"
               SIMCTL_CHILD_EVOX_DEMO_UI=1 \
               SIMCTL_CHILD_EVOX_DEMO_THEME=$THEME \
               SIMCTL_CHILD_EVOX_DEMO_SCREEN=$SCREEN \
-                xcrun simctl launch --terminate-running-process "$SIMULATOR_UDID" br.net.evox.softphone \
-                  -AppleLanguages "(pt-BR)" -AppleLocale "pt_BR" || true
-              sleep 8
+                xcrun simctl launch --console-pty --terminate-running-process "$SIMULATOR_UDID" br.net.evox.softphone \
+                  -AppleLanguages "(pt-BR)" -AppleLocale "pt_BR" > "$LOG" 2>&1 &
+              LAUNCH_PID=$!
+              sleep 15
               xcrun simctl io "$SIMULATOR_UDID" screenshot "evox-screenshots/evox-$THEME-$SCREEN.png"
+              kill "$LAUNCH_PID" 2>/dev/null || true
+              wait "$LAUNCH_PID" 2>/dev/null || true
             done
+          done
+
+      - name: Collect simulator diagnostics
+        if: always()
+        run: |
+          echo "=== Crash reports ==="
+          ls -la "$HOME/Library/Logs/DiagnosticReports" || true
+          for f in "$HOME"/Library/Logs/DiagnosticReports/*.ips; do
+            [ -e "$f" ] || continue
+            echo "=== $f"
+            head -120 "$f"
           done
 
       - name: Upload EVOX screenshots
