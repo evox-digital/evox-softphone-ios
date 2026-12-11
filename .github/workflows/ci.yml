@@ -62,3 +62,80 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
+
+  screenshots:
+    name: EVOX screenshots (simulator demo state)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Provide Firebase configuration
+        run: |
+          cat > GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict/>
+          </plist>
+          PLIST
+          cp GoogleService-Info.plist msgNotificationService/GoogleService-Info.plist
+
+      - name: Resolve Swift Package Manager dependencies
+        run: xcodebuild -resolvePackageDependencies -project LinphoneApp.xcodeproj -scheme Linphone
+
+      - name: Pick an available iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}")
+          if [ -z "$UDID" ]; then
+            echo "::error::No iPhone simulator available"
+            exit 1
+          fi
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Build for the selected simulator
+        run: |
+          xcodebuild build \
+            -project LinphoneApp.xcodeproj \
+            -scheme Linphone \
+            -configuration Debug \
+            -destination "id=$SIMULATOR_UDID" \
+            -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Capture EVOX screens (debug demo state only)
+        run: |
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          if [ -z "$APP" ]; then
+            echo "::error::Application bundle not found"
+            exit 1
+          fi
+          echo "Installing $APP"
+          xcrun simctl install "$SIMULATOR_UDID" "$APP"
+          mkdir -p evox-screenshots
+          for THEME in dark light; do
+            for SCREEN in home dialer call settings contacts history assistant; do
+              SIMCTL_CHILD_EVOX_DEMO_UI=1 \
+              SIMCTL_CHILD_EVOX_DEMO_THEME=$THEME \
+              SIMCTL_CHILD_EVOX_DEMO_SCREEN=$SCREEN \
+                xcrun simctl launch --terminate-running-process "$SIMULATOR_UDID" br.net.evox.softphone \
+                  -AppleLanguages "(pt-BR)" -AppleLocale "pt_BR" || true
+              sleep 8
+              xcrun simctl io "$SIMULATOR_UDID" screenshot "evox-screenshots/evox-$THEME-$SCREEN.png"
+            done
+          done
+
+      - name: Upload EVOX screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evox-screenshots
+          path: evox-screenshots
+          if-no-files-found: warn

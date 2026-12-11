@@ -712,3 +712,4 @@
 "evox_call_decline" = "Decline";
 "evox_about_version" = "Version %@";
 "evox_about_basis" = "Based on Linphone (GPLv3)";
+"evox_back" = "Back";

@@ -60,6 +60,8 @@ class TelecomManager: ObservableObject {
 	var actionToFulFill: CXCallAction?
 	var callkitAudioSessionActivated: Bool?
 	var nextCallIsTransfer: Bool = false
+	// FORK: EVOX "Call with" (PRD 7.1) - account selected on the dialer for the next call only.
+	var nextCallAccount: Account?
 	var speakerBeforePause: Bool = false
 	var endCallkit: Bool = false
 	var endCallKitReplacedCall: Bool = true
@@ -226,6 +228,11 @@ class TelecomManager: ObservableObject {
 		// let displayName = FastAddressBook.displayName(for: addr.getCobject)
 		
 		let lcallParams = try core.createCallParams(call: nil)
+		// FORK: EVOX "Call with" (PRD 7.1) - use the selected account for this call only.
+		if let account = nextCallAccount {
+			lcallParams.account = account
+			nextCallAccount = nil
+		}
 		/*
 		 if ConfigManager.instance().lpConfigBoolForKey(key: "edge_opt_preference") && AppManager.network() == .network_2g {
 		 Log.directLog(BCTBX_LOG_MESSAGE, text: "Enabling low bandwidth mode")

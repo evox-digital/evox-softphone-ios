@@ -10,6 +10,7 @@
  */
 
 import SwiftUI
+import UIKit
 
 // FORK: EVOX layout tokens and appearance (PRD section 7.1).
 enum EvoxAppearance: String, CaseIterable, Identifiable {
@@ -63,7 +64,7 @@ enum EvoxColors {
 	static let onAccent = Color.white
 	static let onAccentSecondary = Color(hex: "#FBE3EF")
 
-	static let callGreen = Color(hex: "#1E9E5A")
+	static let callGreen = Color(hex: "#15803D")
 	static let callGreenText = dynamic(light: 0x2C7A4F, dark: 0x9EE6BE)
 	static let callRed = Color(hex: "#D92D3A")
 	static let callRedText = dynamic(light: 0xB42330, dark: 0xFF8A94)
@@ -78,6 +79,29 @@ enum EvoxColors {
 	static let pabxText = dynamic(light: 0x5B3FA8, dark: 0xB9A6F2)
 	static let rings = Color(hex: "#BF1276")
 	static let ringsSecondary = Color(hex: "#F82862")
+
+	static let sheetBackground = surface
+	static let keypadBackground = dynamic(light: 0xFFFFFF, dark: 0x24101C)
+	static let keypadBorder = border
+	static let keypadSecondary = textSecondary
+
+	// In-call screen (PRD 7.1): light theme uses the solid magenta background.
+	static let callScreenBackground = dynamic(light: 0xBF1276, dark: 0x14060E)
+	static let callTitle = Color.white
+	static let callLineText = Color.white
+	static let callLineDot = dynamic(light: 0xFFFFFF, dark: 0xF82862)
+	static let callNumber = dynamic(light: 0xFBE3EF, dark: 0xD9C4D0)
+	static let callTimer = dynamic(light: 0xFFFFFF, dark: 0xFF7AA8)
+	static let callPanelBackground = dynamic(light: 0xFFFFFF, dark: 0x1D0A16)
+	static let callPanelBorder = dynamic(light: 0xFFFFFF, dark: 0x3F1C31)
+	static let callControlBackground = dynamic(light: 0xF3E6EE, dark: 0x2E0F22)
+	static let callControlIcon = dynamic(light: 0x8E0D58, dark: 0xFFFFFF)
+	static let callControlLabel = dynamic(light: 0x3A2A35, dark: 0xE9D6E1)
+	static let callControlActiveBackground = Color(hex: "#BF1276")
+	static let callControlActiveIcon = Color.white
+	static let callHangupBackground = dynamic(light: 0x2A0B1E, dark: 0xD92D3A)
+	static let callHangupText = Color.white
+	static let callHangupIcon = dynamic(light: 0xFF5A66, dark: 0xFFFFFF)
 
 	private static func dynamic(light: UInt32, dark: UInt32) -> Color {
 		Color(UIColor { traits in

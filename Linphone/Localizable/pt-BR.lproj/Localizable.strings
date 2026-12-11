@@ -643,7 +643,7 @@
 "evox_appearance_dark_summary" = "Padrão";
 "evox_appearance_light" = "Claro";
 "evox_appearance_light_summary" = "Fundo branco";
-"evox_call_by" = "Em chamada por %@ · %@";
+"evox_call_by" = "Em chamada pela %@ · %@";
 "evox_call_incoming" = "Chamada recebida";
 "evox_call_mute" = "Mudo";
 "evox_call_keypad" = "Teclado";
@@ -656,3 +656,4 @@
 "evox_call_decline" = "Recusar";
 "evox_about_version" = "Versão %@";
 "evox_about_basis" = "Baseado no Linphone (GPLv3)";
+"evox_back" = "Voltar";

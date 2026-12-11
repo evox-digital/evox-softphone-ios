@@ -2,6 +2,23 @@
 
 > Este arquivo registra as mudanças do fork EVOX Fone. O `CHANGELOG.md` do upstream permanece intacto.
 
+## [0.3.0] — 2026-12-10
+
+### Adicionado
+
+- Shell EVOX com Início ("Suas linhas", recentes) e barra inferior Início / teclado / Contatos.
+- Discador em painel com "Ligar por" (a chamada sai pela conta escolhida) e teclado DTMF.
+- Tela "Em chamada" EVOX com mudo, teclado, viva-voz, espera, transferir, áudio e "Desligar" largo, nos dois temas.
+- Configurações EVOX com Aparência (Escuro padrão/Claro), Minhas linhas, Notificações, Áudio e Sobre (versão e
+  licença GPLv3), mantendo as configurações avançadas do upstream acessíveis.
+- Contatos e histórico com os tokens EVOX, reaproveitando os ViewModels do upstream.
+- Tema escuro habilitado no app (trava `UIUserInterfaceStyle = Light` removida), com troca imediata e persistida.
+- Fontes Inter/Poppins registradas no app (OFL).
+
+### Alterado
+
+- Botão "Ligar" com o verde `#15803D` (5,0:1 com texto branco) nos dois temas.
+
 ## [0.2.1] — 2026-12-10
 
 ### Alterado
