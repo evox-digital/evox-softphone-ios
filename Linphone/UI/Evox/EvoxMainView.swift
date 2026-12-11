@@ -154,6 +154,8 @@ struct EvoxMainView: View {
 		}
 		.fullScreenCover(isPresented: $showAssistant) {
 			EvoxAssistantView(isShowBack: true, onBackPressed: { showAssistant = false })
+				// FORK: the EVOX onboarding reference is light; keep it readable when the app theme is dark.
+				.preferredColorScheme(.light)
 		}
 		.fullScreenCover(isPresented: $showAdvancedSettings) {
 			SettingsFragment(isShowSettingsFragment: $showAdvancedSettings)

@@ -274,6 +274,8 @@ struct RootView: View {
 						WelcomeView()
 						ToastView().zIndex(3)
 					}
+					// FORK: onboarding follows the light EVOX reference even when the app theme is dark.
+					.preferredColorScheme(.light)
 					.onAppear {
 						appDelegate.coreContext = coreContext
 					}
@@ -282,6 +284,7 @@ struct RootView: View {
 						AssistantView()
 						ToastView().zIndex(3)
 					}
+					.preferredColorScheme(.light)
 					.onAppear {
 						appDelegate.coreContext = coreContext
 					}
