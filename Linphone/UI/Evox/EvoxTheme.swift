@@ -55,6 +55,11 @@ enum EvoxColors {
 	static let border = dynamic(light: 0xEADFE6, dark: 0x3F1C31)
 	static let borderSubtle = dynamic(light: 0xEADFE6, dark: 0x2E1424)
 
+	// Bottom navigation bar (PRD 7.1): mirrors evox_nav_* from the Android tokens.
+	static let navBackground = dynamic(light: 0xFFFFFF, dark: 0x1D0A16)
+	static let navBorder = dynamic(light: 0xEADFE6, dark: 0x2A1220)
+	static let navInactive = dynamic(light: 0x6B5E6B, dark: 0xBFA8B5)
+
 	static let text = dynamic(light: 0x1D1020, dark: 0xFFFFFF)
 	static let textSecondary = dynamic(light: 0x5E5160, dark: 0xD9C4D0)
 	static let textTertiary = dynamic(light: 0x6B5E6B, dark: 0xBFA8B5)

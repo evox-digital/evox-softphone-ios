@@ -357,7 +357,6 @@ struct EvoxSectionLabel: View {
 			.font(EvoxFont.semibold(12))
 			.foregroundStyle(EvoxColors.textTertiary)
 			.textCase(.uppercase)
-			.tracking(0.7)
 	}
 }
 
