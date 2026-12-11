@@ -106,9 +106,12 @@ jobs:
             -destination "id=$SIMULATOR_UDID" \
             -derivedDataPath build \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_ALLOWED=YES \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
 
       - name: Capture EVOX screens (debug demo state only)
         run: |
@@ -139,13 +142,23 @@ jobs:
       - name: Collect simulator diagnostics
         if: always()
         run: |
-          echo "=== Crash reports ==="
-          ls -la "$HOME/Library/Logs/DiagnosticReports" || true
-          for f in "$HOME"/Library/Logs/DiagnosticReports/*.ips; do
-            [ -e "$f" ] || continue
-            echo "=== $f"
-            head -120 "$f"
-          done
+          {
+            echo "=== Host crash reports ==="
+            ls -la "$HOME/Library/Logs/DiagnosticReports" || true
+            echo "=== Simulator crash reports ==="
+            SIM_CRASH="$HOME/Library/Developer/CoreSimulator/Devices/$SIMULATOR_UDID/data/Library/Logs/CrashReporter"
+            ls -la "$SIM_CRASH" || true
+            for f in "$SIM_CRASH"/*.ips; do
+              [ -e "$f" ] || continue
+              echo "=== $f"
+              head -120 "$f"
+            done
+            echo "=== App / SpringBoard log (last 15 min) ==="
+            xcrun simctl spawn "$SIMULATOR_UDID" log show --last 15m --style compact \
+              --predicate 'processImagePath CONTAINS "Linphone" OR eventMessage CONTAINS "br.net.evox.softphone"' \
+              2>/dev/null | tail -200 || true
+          } > evox-screenshots/sim-diagnostics.txt 2>&1 || true
+          cat evox-screenshots/sim-diagnostics.txt || true
 
       - name: Upload EVOX screenshots
         if: always()
